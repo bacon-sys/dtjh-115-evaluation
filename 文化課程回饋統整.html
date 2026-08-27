@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>114學年度文化課程學習回饋統整</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --paper:#F5EFE3;        /* ramie / woven ground */
+    --ink:#33291F;          /* dark bark */
+    --muted:#6E6152;
+    --line:#D8CBB4;
+    --g7:#4E9C6B;           /* 七年級 綠 入門 */
+    --g7-bg:#E4F0E7;
+    --g8:#8663A8;           /* 八年級 紫 深化 */
+    --g8-bg:#EDE5F3;
+    --g9:#3C7DB0;           /* 九年級 藍 尋根 */
+    --g9-bg:#E1ECF4;
+    --amber:#D99A2B;
+    --amber-bg:#F7EBD0;
+    --card:#FBF7EE;
+    --shadow:0 1px 3px rgba(51,41,31,.08),0 8px 24px rgba(51,41,31,.06);
+    --base:16px;
+  }
+  *{box-sizing:border-box}
+  html{font-size:var(--base)}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem 4rem}
+
+  /* ---------- Header ---------- */
+  header{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#3C7DB0 0%,#4E6E8E 55%,#8663A8 100%);
+    color:#fff;padding:3.2rem 1.25rem 2.6rem;text-align:center;
+  }
+  .weave{position:absolute;inset:0;opacity:.14;pointer-events:none;
+    background:repeating-linear-gradient(45deg,#fff 0 8px,transparent 8px 22px),
+               repeating-linear-gradient(-45deg,#fff 0 8px,transparent 8px 22px);}
+  header .eyebrow{font-size:.82rem;letter-spacing:.35em;text-transform:uppercase;opacity:.85;margin:0 0 .6rem}
+  header h1{margin:0;font-size:2rem;font-weight:800;letter-spacing:.02em}
+  header .sub{max-width:640px;margin:1rem auto 0;font-size:1rem;opacity:.94;line-height:1.7}
+  header .tag{display:inline-block;margin-top:1.3rem;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);border-radius:2rem;padding:.35rem 1.1rem;font-size:.85rem}
+
+  /* ---------- Stat strip ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin:-1.6rem auto 2.4rem;position:relative;z-index:2}
+  .stat{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:1.1rem .9rem;text-align:center}
+  .stat .n{font-size:1.9rem;font-weight:800;line-height:1}
+  .stat .l{font-size:.8rem;color:var(--muted);margin-top:.35rem}
+  .stat.s7 .n{color:var(--g7)} .stat.s8 .n{color:var(--g8)} .stat.s9 .n{color:var(--g9)} .stat.sa .n{color:var(--amber)}
+
+  section{margin-top:2.6rem}
+  .h{display:flex;align-items:center;gap:.6rem;font-size:1.28rem;font-weight:800;margin:0 0 .4rem}
+  .h .ico{font-size:1.4rem}
+  .lead{color:var(--muted);margin:.1rem 0 1.2rem;font-size:.96rem}
+
+  /* ---------- Cards ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:1.2rem 1.3rem}
+  .card.tint7{border-left:5px solid var(--g7)} .card.tint8{border-left:5px solid var(--g8)}
+  .card.tint9{border-left:5px solid var(--g9)} .card.tinta{border-left:5px solid var(--amber)}
+  .card h3{margin:.1rem 0 .5rem;font-size:1.05rem;display:flex;gap:.5rem;align-items:center}
+  .card p{margin:.3rem 0;font-size:.94rem;color:#4a4034}
+  .chip{display:inline-block;font-size:.78rem;padding:.15rem .6rem;border-radius:1rem;font-weight:700}
+  .chip7{background:var(--g7-bg);color:var(--g7)} .chip8{background:var(--g8-bg);color:var(--g8)}
+  .chip9{background:var(--g9-bg);color:var(--g9)} .chipa{background:var(--amber-bg);color:#9a6a12}
+
+  /* ---------- Chart panels ---------- */
+  .panel{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:1.4rem 1.4rem 1rem}
+  .panel h3{margin:0 0 .2rem;font-size:1.05rem;display:flex;gap:.5rem;align-items:center}
+  .panel .cap{color:var(--muted);font-size:.85rem;margin:0 0 1rem}
+  .chartbox{position:relative;height:300px}
+  .chartbox.tall{height:340px}
+
+  /* pie + readout */
+  .pie-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:center}
+  .pie-read h3{margin:0 0 .1rem;font-size:1.05rem}
+  .pie-read .cap{margin:0 0 1rem}
+  .readrow{display:flex;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+  .readrow .dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+  .readrow .rl{font-size:.95rem;font-weight:700}
+  .readrow .rn{margin-left:auto;font-size:.95rem;color:var(--muted)}
+  .readrow .rp{font-size:1rem;font-weight:800;min-width:3.6rem;text-align:right}
+  .pie-note{margin:1rem 0 0;font-size:.88rem;color:var(--muted);line-height:1.6}
+  @media(max-width:760px){.pie-layout{grid-template-columns:1fr}}
+
+  /* ---------- Tabs ---------- */
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+  .tab{border:none;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:700;
+    padding:.5rem 1.1rem;border-radius:2rem;background:#fff;color:var(--muted);box-shadow:var(--shadow);transition:.15s}
+  .tab[data-g="7"].on{background:var(--g7);color:#fff}
+  .tab[data-g="8"].on{background:var(--g8);color:#fff}
+  .tab[data-g="9"].on{background:var(--g9);color:#fff}
+  .tab:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+  /* ---------- Quotes ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .qcol h4{margin:.2rem 0 .7rem;font-size:1rem;display:flex;gap:.4rem;align-items:center}
+  blockquote{margin:0 0 .7rem;background:var(--card);border-radius:12px;padding:.85rem 1rem;
+    font-size:.9rem;color:#463c30;box-shadow:var(--shadow);position:relative;line-height:1.65}
+  .qcol.q7 blockquote{border-left:4px solid var(--g7)}
+  .qcol.q8 blockquote{border-left:4px solid var(--g8)}
+  .qcol.q9 blockquote{border-left:4px solid var(--g9)}
+
+  /* ---------- Map / ladder ---------- */
+  .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .step{border-radius:14px;padding:1.2rem 1.2rem;color:#fff;box-shadow:var(--shadow)}
+  .step.st7{background:linear-gradient(160deg,#4E9C6B,#3f875a)}
+  .step.st8{background:linear-gradient(160deg,#8663A8,#71538f)}
+  .step.st9{background:linear-gradient(160deg,#3C7DB0,#336a96)}
+  .step .lv{font-size:.78rem;letter-spacing:.2em;opacity:.85;text-transform:uppercase}
+  .step h3{margin:.2rem 0 .6rem;font-size:1.1rem}
+  .step ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.9rem;line-height:1.6}
+  .step li{margin:.25rem 0}
+
+  .callout{background:var(--amber-bg);border-radius:14px;padding:1.1rem 1.3rem;font-size:.95rem;color:#6d4c12;
+    box-shadow:var(--shadow);display:flex;gap:.7rem;align-items:flex-start}
+  .callout .ico{font-size:1.3rem;flex-shrink:0}
+
+  .divider{height:1px;background:var(--line);margin:2.6rem 0 0;border:0}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:2.6rem}
+
+  @media(max-width:760px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid2,.grid3,.quotes,.ladder{grid-template-columns:1fr}
+    header h1{font-size:1.55rem}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="weave"></div>
+  <p class="eyebrow">Datong · Atayal Cultural Curriculum</p>
+  <h1>🌟 114學年度文化課程學習回饋統整</h1>
+  <p class="sub">彙整 114-1、114-2 七、八、九年級文化課程學習回饋，作為實驗教育計畫期末成果報告之學生學習回饋與課程成效佐證。</p>
+  <span class="tag">📄 期末成果報告｜線上瀏覽版</span>
+</header>
+
+<div class="wrap">
+  <!-- Stat strip -->
+  <div class="stats">
+    <div class="stat s7"><div class="n">16</div><div class="l">🌱 七年級有效回覆</div></div>
+    <div class="stat s8"><div class="n">13</div><div class="l">🧵 八年級有效回覆</div></div>
+    <div class="stat s9"><div class="n">18</div><div class="l">🏔️ 九年級有效回覆</div></div>
+    <div class="stat sa"><div class="n">47</div><div class="l">✅ 合計有效回覆</div></div>
+  </div>
+
+  <div class="callout" style="margin-bottom:.4rem">
+    <span class="ico">⚠️</span>
+    <div><b>閱讀提醒：</b>各年級全學年有效樣本數介於 13～18 份，屬小規模學校全校普查性質。本頁以<b>趨勢判讀 ＋ 學生原文 ＋ 教師觀察</b>三者並陳，不對單一數字過度推論。</div>
+  </div>
+
+  <!-- 1. Overview highlights -->
+  <section>
+    <div class="h"><span class="ico">🧭</span>整體成果速覽</div>
+    <p class="lead">四個關鍵訊號，快速掌握本學年文化課程樣貌。</p>
+    <div class="grid2">
+      <div class="card tint7"><h3>✅ 整體回饋正向</h3><p>多數課程「非常有收穫」與「有收穫」合計達七成以上，許多實作與踏查課程達 <b>100%</b> 正向回饋。</p></div>
+      <div class="card tint9"><h3>🏔️ 場域學習形成深刻記憶</h3><p>Pinsbkan 尋根、部落踏查、寒溪漁獵體驗等真實情境課程，強化學生對文化根源與生活智慧的理解。</p></div>
+      <div class="card tint8"><h3>🛠️ 實作最能提升投入</h3><p>竹製、藤製、木製器具、地機編織、口簧琴、苧麻製線與染線等課程最受學生肯定。</p></div>
+      <div class="card tinta"><h3>🌱 文化認同逐步深化</h3><p>回饋出現「自己的文化」「祖先」「耆老」「泰雅族傳統」「自己的根」等語詞，顯示認同培力效果。</p></div>
+    </div>
+  </section>
+
+  <!-- 2. Pie: sample distribution -->
+  <section>
+    <div class="h"><span class="ico">🥧</span>各年級有效回覆數占比</div>
+    <p class="lead">全學年 47 份有效回覆的年級分布，三年級樣本數相當平均。滑鼠移到色塊上可看份數與百分比。</p>
+    <div class="panel">
+      <div class="pie-layout">
+        <div class="chartbox"><canvas id="pie"></canvas></div>
+        <div class="pie-read">
+          <h3>🥧 有效回覆數占比</h3>
+          <p class="cap">全學年合計 47 份有效回覆</p>
+          <div class="readrow"><span class="dot" style="background:var(--g7)"></span>
+            <span class="rl">🌱 七年級</span><span class="rn">16 份</span><span class="rp">34.0%</span></div>
+          <div class="readrow"><span class="dot" style="background:var(--g8)"></span>
+            <span class="rl">🧵 八年級</span><span class="rn">13 份</span><span class="rp">27.7%</span></div>
+          <div class="readrow"><span class="dot" style="background:var(--g9)"></span>
+            <span class="rl">🏔️ 九年級</span><span class="rn">18 份</span><span class="rp">38.3%</span></div>
+          <p class="pie-note">三年級回覆數分布平均，各年級皆有足夠樣本支撐課程成效判讀。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Cross-grade ladder -->
+  <section>
+    <div class="h"><span class="ico">🌈</span>跨年級課程成效地圖</div>
+    <p class="lead">三年一貫的文化學習階梯：入門 → 深化 → 統整。</p>
+    <div class="ladder">
+      <div class="step st7">
+        <div class="lv">Grade 7 · 入門</div>
+        <h3>🌱 文化基礎體驗與生活技藝入門</h3>
+        <ul>
+          <li>從「好玩」「做出東西」建立學習興趣</li>
+          <li>小米祭典、燒墾管理、竹／藤／木製器具</li>
+          <li>以動手操作降低文化學習門檻</li>
+        </ul>
+      </div>
+      <div class="step st8">
+        <div class="lv">Grade 8 · 深化</div>
+        <h3>🧵 文化制度理解與進階技藝</h3>
+        <ul>
+          <li>連結耐心、專注、阿嬤、族譜、gaga</li>
+          <li>信仰與生命禮俗、苧麻染線、地機編織</li>
+          <li>制度理解與技藝深化取得平衡</li>
+        </ul>
+      </div>
+      <div class="step st9">
+        <div class="lv">Grade 9 · 統整</div>
+        <h3>🏔️ 文化尋根、部落踏查與統整</h3>
+        <ul>
+          <li>連結文化根源、祖先足跡、部落歷史</li>
+          <li>Pinsbkan、漁獵生態、寒溪、口簧琴</li>
+          <li>形成三年文化學習的統整經驗</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Positive feedback bar by grade (tabs) -->
+  <section>
+    <div class="h"><span class="ico">📶</span>各課程正向回饋比例</div>
+    <p class="lead">「非常有收穫＋有收穫」合計比例。切換年級查看各課程表現。</p>
+    <div class="panel">
+      <div class="tabs">
+        <button class="tab on" data-g="7">🌱 七年級</button>
+        <button class="tab" data-g="8">🧵 八年級</button>
+        <button class="tab" data-g="9">🏔️ 九年級</button>
+      </div>
+      <div class="chartbox tall"><canvas id="posBar"></canvas></div>
+    </div>
+  </section>
+
+  <!-- 5. Most rewarding courses (votes) -->
+  <section>
+    <div class="h"><span class="ico">🏆</span>最有收穫課程票數</div>
+    <p class="lead">各年級學生票選最有收穫的課程，反映最深刻的學習亮點。</p>
+    <div class="grid3">
+      <div class="panel">
+        <h3><span class="chip chip7">七年級</span></h3>
+        <div class="chartbox"><canvas id="v7"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3><span class="chip chip8">八年級</span></h3>
+        <div class="chartbox"><canvas id="v8"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3><span class="chip chip9">九年級</span></h3>
+        <div class="chartbox"><canvas id="v9"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Highlights table as cards -->
+  <section>
+    <div class="h"><span class="ico">📈</span>課程亮點總整理</div>
+    <p class="lead">四項貫穿全學年的成效亮點與其教育意義。</p>
+    <div class="grid2">
+      <div class="card tint8"><h3>🛠️ 實作課程提升投入</h3><p>背簍、地機、口簧琴、藤竹器具最常被提及。學生透過雙手操作、克服困難與完成作品，理解傳統生活技術。</p></div>
+      <div class="card tint9"><h3>🏞️ 戶外體驗深化文化記憶</h3><p>Pinsbkan、寒溪漁獵、部落踏查形成深刻記憶。真實場域學習帶來課堂內難以取代的文化感受。</p></div>
+      <div class="card tinta"><h3>🌱 文化認同逐步形成</h3><p>學生提到自己的文化、祖先、耆老、泰雅族傳統。課程不只是知識技能，也促進身份認同與文化連結。</p></div>
+      <div class="card tint7"><h3>🧩 年級階梯清楚</h3><p>七年級入門、八年級深化、九年級統整，有助學生逐年累積文化知識、技藝能力與認同感。</p></div>
+    </div>
+  </section>
+
+  <!-- 7. Student quotes -->
+  <section>
+    <div class="h"><span class="ico">💬</span>學生質性回饋代表語句</div>
+    <p class="lead">來自學生的原文，是量化數據之外最真實的成效佐證。</p>
+    <div class="quotes">
+      <div class="qcol q7">
+        <h4>🌱 七年級</h4>
+        <blockquote>謝謝老師教我們那麼多以前的東西。</blockquote>
+        <blockquote>藤製器物，因為我覺得做背簍最難，很難的我就會記住。</blockquote>
+        <blockquote>謝謝老師教我們做這些物品，讓我們認識以前老人家的智慧在哪裡。</blockquote>
+      </div>
+      <div class="qcol q8">
+        <h4>🧵 八年級</h4>
+        <blockquote>在用地機織布時很好玩但要很有耐心。</blockquote>
+        <blockquote>在做地機編織，其實很好玩，而且很有像阿嬤的感覺。</blockquote>
+        <blockquote>謝謝老師們教我們許多的技藝，讓我可以好好看看自己的文化。</blockquote>
+      </div>
+      <div class="qcol q9">
+        <h4>🏔️ 九年級</h4>
+        <blockquote>去 Pinsbkan 後，我很認真回憶那兩天的過程……我們可以一起去探索以前的生活，也知道祖先在哪裡。</blockquote>
+        <blockquote>謝謝老師們可以讓我學習到自己的文化。</blockquote>
+        <blockquote>謝謝每位耆老，讓我們更了解自己的根還有以前祖先的生活。</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Next steps -->
+  <section>
+    <div class="h"><span class="ico">🔧</span>後續課程精進方向</div>
+    <p class="lead">依回饋歸納的五項下一年度精進重點。</p>
+    <div class="grid3">
+      <div class="card tinta"><h3>⏱️ 增加實作時間</h3><p>藤編、竹編、地機編織、口簧琴可安排更多操作與分階段引導。</p></div>
+      <div class="card tint9"><h3>🧗 戶外安全與體力調整</h3><p>漁獵、踏查、山林課程保留挑戰性，同時加強安全與節奏安排。</p></div>
+      <div class="card tint7"><h3>👵 提高耆老參與</h3><p>增加耆老與文化工作者參與，強化世代互動與文化語境。</p></div>
+      <div class="card tint9"><h3>📝 提早專題研究</h3><p>九年級專題於上學期啟動方向探索，留足時間完成成果發表。</p></div>
+      <div class="card tint8"><h3>📚 質性補足量化</h3><p>持續採「量化趨勢＋學生原文＋教師觀察」混合方式呈現。</p></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+  <div class="callout" style="margin-top:2.6rem">
+    <span class="ico">🏁</span>
+    <div><b>總結：</b>114 學年度文化課程不僅達成學生對在地文化知識與技藝的學習，也促進學生對自身文化根源、部落生活智慧與族群身份的理解。此成果可作為本校實驗教育計畫推動在地文化課程、生活實踐課程與學生文化認同培力的重要佐證。</div>
+  </div>
+
+  <footer>宜蘭縣立大同國中 · 泰雅族實驗教育 ｜ 資料來源：114-1、114-2 各年級文化課程學習回饋統計</footer>
+</div>
+
+<script>
+Chart.defaults.font.family = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+Chart.defaults.font.size = 13;
+Chart.defaults.color = '#6E6152';
+const G7='#4E9C6B', G8='#8663A8', G9='#3C7DB0', AM='#D99A2B';
+const pct = (v)=> v+'%';
+
+/* Pie: sample distribution */
+new Chart(document.getElementById('pie'),{
+  type:'doughnut',
+  data:{labels:['七年級 16 份','八年級 13 份','九年級 18 份'],
+    datasets:[{data:[16,13,18],backgroundColor:[G7,G8,G9],borderColor:'#FBF7EE',borderWidth:3,hoverOffset:10}]},
+  options:{cutout:'55%',maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+    tooltip:{callbacks:{label:(c)=>` ${c.label}（${(c.parsed/47*100).toFixed(1)}%）`}}}}
+});
+
+/* Positive feedback by grade (tabbed) */
+const posData = {
+  7:{labels:['小米祭典','燒墾管理(1)','小米祭饌','竹製器具','專題基礎','燒墾管理(2)','藤製背簍','木製地機','專題基礎(2)'],
+     values:[100,100,71.4,85.7,71.4,77.8,88.9,88.9,77.8], color:G7},
+  8:{labels:['信仰與生命禮俗','苧麻製線染線','家與gaga','泰雅服飾工藝','傳統地機編織','弓織技藝','苧麻(2)','家與gaga(2)','服飾(2)','地機(2)','專題基礎'],
+     values:[66.6,77.8,77.8,77.7,77.8,100,75,75,75,100,75], color:G8},
+  9:{labels:['藤製qbubu','藤製yawa/gonyu','漁獵生態','Pinsbkan歷史','傳統建築','寒溪漁獵','口簧琴','部落踏查','專題研究'],
+     values:[100,100,80,100,62.5,100,100,100,87.5], color:G9}
+};
+let posChart;
+function drawPos(g){
+  const d=posData[g];
+  const cfg={
+    type:'bar',
+    data:{labels:d.labels,datasets:[{label:'正向回饋比例',data:d.values,backgroundColor:d.color,borderRadius:6,maxBarThickness:34}]},
+    options:{indexAxis:'y',
+      plugins:{legend:{display:false},
+        tooltip:{callbacks:{label:(c)=>' 正向回饋 '+c.parsed.x+'%'}}},
+      scales:{x:{beginAtZero:true,max:100,ticks:{callback:pct}}}}
+  };
+  if(posChart) posChart.destroy();
+  posChart=new Chart(document.getElementById('posBar'),cfg);
+}
+drawPos(7);
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on'); drawPos(t.dataset.g);
+  });
+});
+
+/* Vote charts */
+function votes(id,labels,data,color){
+  new Chart(document.getElementById(id),{
+    type:'bar',
+    data:{labels:labels,datasets:[{data:data,backgroundColor:color,borderRadius:6,maxBarThickness:40}]},
+    options:{indexAxis:'y',plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:(c)=>' '+c.parsed.x+' 票'}}},
+      scales:{x:{beginAtZero:true,ticks:{stepSize:1}}}}
+  });
+}
+votes('v7',['小米祭典','竹製器具'],[4,3],G7);
+votes('v8',['傳統地機編織','信仰與禮俗','家與gaga'],[5,2,2],G8);
+votes('v9',['Pinsbkan','漁獵生態','藤製器具'],[5,3,2],G9);
+</script>
+</body>
+</html>

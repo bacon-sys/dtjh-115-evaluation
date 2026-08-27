@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>畢業生現況調查與文化認同回饋｜宜蘭縣立大同國民中學</title>
+<style>
+  :root{
+    --ink:#2b2420;
+    --ink-soft:#5a4f47;
+    --paper:#faf6ef;
+    --card:#ffffff;
+    --tayal-red:#9e2b25;
+    --tayal-red-deep:#7c1f1a;
+    --ochre:#c07a2c;
+    --forest:#3f5d43;
+    --line:#e4dbcd;
+    font-size:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.85;
+    font-size:1rem;
+  }
+
+  /* ── 泰雅菱紋裝飾 ── */
+  .weave{
+    height:14px;
+    background:
+      repeating-linear-gradient(135deg, var(--tayal-red) 0 10px, transparent 10px 20px),
+      repeating-linear-gradient(45deg, var(--ink) 0 10px, transparent 10px 20px);
+    opacity:.85;
+  }
+
+  header{
+    background:linear-gradient(160deg,#332a24 0%,#4a2723 55%,#5e2b23 100%);
+    color:#f5efe4;
+    padding:3.2rem 1.5rem 2.6rem;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 26px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  header .school{
+    font-size:1.05rem;
+    letter-spacing:.35em;
+    color:#d8b98a;
+    margin-bottom:.9rem;
+  }
+  header h1{
+    font-size:1.9rem;
+    font-weight:800;
+    letter-spacing:.08em;
+    line-height:1.5;
+    margin-bottom:1rem;
+  }
+  header .sub{
+    font-size:1rem;color:#ecd9b8;letter-spacing:.1em;
+  }
+
+  main{max-width:1020px;margin:0 auto;padding:2.4rem 1.2rem 4rem;}
+
+  section{margin-bottom:3rem;}
+  h2{
+    font-size:1.45rem;
+    font-weight:800;
+    color:var(--tayal-red-deep);
+    display:flex;align-items:center;gap:.7rem;
+    margin-bottom:1.1rem;
+  }
+  h2::before{
+    content:"◆";
+    color:var(--ochre);
+    font-size:1rem;
+  }
+  h3{
+    font-size:1.22rem;
+    font-weight:700;
+    color:var(--ink);
+    margin:2rem 0 .9rem;
+    padding-left:.8rem;
+    border-left:5px solid var(--tayal-red);
+  }
+  h3 .num{
+    color:var(--tayal-red);
+    margin-right:.35rem;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.5rem 1.7rem;
+    box-shadow:0 2px 10px rgba(80,60,40,.06);
+  }
+  .card p{margin-bottom:1rem;text-align:justify;}
+  .card p:last-child{margin-bottom:0;}
+
+  /* 對應題目框 */
+  .qbox{
+    background:#f4ecdd;
+    border-left:5px solid var(--ochre);
+    border-radius:0 10px 10px 0;
+    padding:.75rem 1.1rem;
+    margin:0 0 1rem;
+    font-size:.98rem;
+    color:var(--ink-soft);
+  }
+  .qbox b{color:var(--tayal-red-deep);}
+
+  /* 學生引言 */
+  .quotes{
+    margin:1rem 0 1.2rem;
+    display:grid;gap:.55rem;
+  }
+  .quotes blockquote{
+    background:#fbf7ef;
+    border-left:4px solid var(--forest);
+    border-radius:0 8px 8px 0;
+    padding:.55rem 1rem;
+    font-size:1rem;
+    color:var(--ink);
+  }
+
+  .meaning{
+    background:var(--card);
+    border:1px dashed var(--ochre);
+    border-radius:10px;
+    padding:.9rem 1.2rem;
+  }
+  .meaning b{color:var(--tayal-red-deep);}
+
+  .insight{
+    background:#eef3ec;
+    border:1px solid #cfdccf;
+    border-radius:12px;
+    padding:1rem 1.3rem;
+    margin-top:1rem;
+    color:#2f4232;
+  }
+  .insight b{color:var(--forest);}
+
+  .highlight-green{
+    background:#eef3ec;
+    border-left:5px solid var(--forest);
+    border-radius:0 10px 10px 0;
+    padding:.9rem 1.2rem;
+    margin-bottom:1.2rem;
+    color:#2f4232;
+  }
+
+  /* ── 表格 ── */
+  .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 10px rgba(80,60,40,.06);}
+  table{border-collapse:collapse;width:100%;font-size:.98rem;}
+  thead th{
+    background:var(--tayal-red-deep);
+    color:#f7efe2;
+    font-weight:700;
+    padding:.75rem .85rem;
+    text-align:left;
+    white-space:nowrap;
+    letter-spacing:.04em;
+  }
+  tbody td{
+    padding:.75rem .9rem;
+    border-top:1px solid var(--line);
+    vertical-align:top;
+  }
+  tbody tr:nth-child(even){background:#fbf7ef;}
+  td.key{white-space:nowrap;font-weight:800;color:var(--forest);}
+  table.overview td.key{color:var(--tayal-red-deep);width:9em;}
+  table.overview{min-width:0;}
+  table.identity{min-width:720px;}
+
+  /* 總結清單 */
+  ul.summary{list-style:none;display:grid;gap:.7rem;margin-top:1.1rem;}
+  ul.summary li{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:.75rem 1.1rem;
+    box-shadow:0 1px 6px rgba(80,60,40,.05);
+  }
+  ul.summary b{color:var(--tayal-red-deep);}
+
+  footer{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:.9rem;
+    padding:1.6rem 1rem 2.4rem;
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:640px){
+    :root{font-size:17px;}
+    header h1{font-size:1.5rem;}
+    .card{padding:1.2rem 1.1rem;}
+  }
+  @media print{
+    header{background:#4a2723;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .table-wrap{overflow:visible;border:none;box-shadow:none;}
+    table{min-width:0;font-size:.85rem;}
+    body{background:#fff;}
+    .card{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="weave"></div>
+<header>
+  <div class="school">宜蘭縣立大同國民中學　原住民族實驗教育</div>
+  <h1>畢業生現況調查與文化認同回饋</h1>
+  <div class="sub">109–113 學年度畢業生問卷回饋分析</div>
+</header>
+<div class="weave"></div>
+
+<main>
+
+<!-- 一 -->
+<section>
+  <h2>一、學生現況總覽</h2>
+  <div class="table-wrap">
+    <table class="overview">
+      <thead>
+        <tr><th>項目</th><th>數量／重點</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="key">回覆人數</td><td><b>33 位畢業生</b></td></tr>
+        <tr><td class="key">畢業年度</td><td><b>109–113 學年度</b></td></tr>
+        <tr><td class="key">目前現況</td><td>🎓 就學 <b>27</b> 位、💼 就業 <b>6</b> 位</td></tr>
+        <tr><td class="key">部落分布</td><td>⛰️ 南山 <b>13</b> 位、🌿 四季 <b>13</b> 位、🌲 茂安 <b>7</b> 位</td></tr>
+        <tr><td class="key">發展去向</td><td>高中職、五專、大學、職場與軍職皆有，顯示學生畢業後進入多元學習與工作場域</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="insight" style="margin-top:1.2rem;">
+    🌱 整體來看，學生畢業後雖進入不同學校、科系與職場，但多數仍能在新環境中意識到自己的泰雅身分，並以分享、說明、驕傲或反思的方式回應外界對原住民身分與部落文化的提問。
+  </div>
+</section>
+
+<!-- 二 -->
+<section>
+  <h2>二、問卷中的開放式問題</h2>
+  <div class="card">
+    <p style="text-align:left;color:var(--ink-soft);margin-bottom:1.1rem;">本頁分析主要依據以下三題學生開放式回饋：</p>
+    <div class="quotes" style="margin:0;">
+      <blockquote><b>1.</b> 以前在大同國中常有「動手做」或「自己找答案」的課程，你覺得這些經驗對現在的生活有幫助嗎？</blockquote>
+      <blockquote><b>2.</b> 國中時期接觸的泰雅文化課程，對你畢業後有什麼影響嗎？</blockquote>
+      <blockquote><b>3.</b> 在現在的學校，當同學或老師問起你的「原住民身份」或「部落文化」時，你的感覺是？</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 三 -->
+<section>
+  <h2>三、畢業生回饋分析整理</h2>
+
+  <h3><span class="num">1</span>文化認同：多數學生能正向看待自己的身分</h3>
+  <div class="qbox"><b>對應題目：</b>在現在的學校，當同學或老師問起你的「原住民身份」或「部落文化」時，你的感覺是？</div>
+  <p>學生面對「原住民身份」或「部落文化」被詢問時，常出現<b> 驕傲、開心、自信、大方、積極分享 </b>等正向語詞。</p>
+  <div class="quotes">
+    <blockquote>「我很驕傲也很開心，這樣讓更多人知道泰雅族的存在」</blockquote>
+    <blockquote>「很開心也很幸運自己是原住民。」</blockquote>
+    <blockquote>「大方承認我是原住民」</blockquote>
+    <blockquote>「我會說我是原住民我驕傲」</blockquote>
+    <blockquote>「我可以很開心很放鬆的回答，也很驕傲」</blockquote>
+  </div>
+  <div class="meaning"><b>呈現意義：</b>文化課程與校本實驗教育經驗，協助學生把原住民身分轉化為可公開表達的自信，而非隱藏或迴避的標籤。</div>
+
+  <h3><span class="num">2</span>文化表達：學生能把泰雅文化帶到新環境</h3>
+  <div class="qbox"><b>對應題目：</b>國中時期接觸的泰雅文化課程，對你畢業後有什麼影響嗎？</div>
+  <p>許多學生提到，進入高中職、大學或職場後，當同學、老師或朋友好奇時，能主動分享泰雅文化、部落生活與國中學習經驗。</p>
+  <div class="quotes">
+    <blockquote>「可以在自我介紹中讓大家更瞭解泰雅族！」</blockquote>
+    <blockquote>「會想讓大家都知道」</blockquote>
+    <blockquote>「可以跟不同族群的朋友分享泰雅文化」</blockquote>
+    <blockquote>「當同學或老師們問起我們的文化，我可以很輕鬆的跟他們聊。」</blockquote>
+    <blockquote>「到高中也可以接觸到不同的文化，用自己知道的來傳達給不知道的人」</blockquote>
+  </div>
+  <div class="meaning"><b>呈現意義：</b>學生不只是學過文化，更能將文化內容轉化為對外溝通的語言，讓泰雅文化在不同教育階段與生活場域中被看見。</div>
+
+  <h3><span class="num">3</span>文化連結：課程讓學生記得自己「從哪裡來」</h3>
+  <div class="qbox"><b>對應題目：</b>國中時期接觸的泰雅文化課程，對你畢業後有什麼影響嗎？</div>
+  <p>多位學生回饋指出，國中時期接觸泰雅文化課程，讓他們更認識自己的文化、想念國中課程，也提醒自己不要忘記身分與族群根源。</p>
+  <div class="quotes">
+    <blockquote>「讓我們知道自己還是泰雅族的小孩，不能忘記身為原住民的血。」</blockquote>
+    <blockquote>「讓我知道泰雅族的文化，讓自己學習到以前族人的生活習慣」</blockquote>
+    <blockquote>「更知道母文化」</blockquote>
+    <blockquote>「我對我的文化認同更深，發現其實現在消失的很快，而我有學過」</blockquote>
+    <blockquote>「沒有讓我忘記文化」</blockquote>
+  </div>
+  <div class="meaning"><b>呈現意義：</b>文化課程具有延續性影響，能在學生畢業後成為身分記憶、文化理解與自我定位的重要基礎。</div>
+
+  <h3><span class="num">4</span>實作探究：動手做與自己找答案，轉化為生活能力</h3>
+  <div class="qbox"><b>對應題目：</b>以前在大同國中常有「動手做」或「自己找答案」的課程，你覺得這些經驗對現在的生活有幫助嗎？</div>
+  <p>學生普遍肯定「動手做」與「自己找答案」的學習經驗，並將其連結到高中職實習、職場適應、獨立完成任務與解決問題能力。</p>
+  <div class="quotes">
+    <blockquote>「能夠獨立完成事情，甚至幫助其他人」</blockquote>
+    <blockquote>「非常有幫助，會讓現在的我習慣主動找答案。」</blockquote>
+    <blockquote>「遇到問題或困難第一時間就會找方法去解決」</blockquote>
+    <blockquote>「成功不是靠想像，而是靠實作與修正，並培養出發現問題和解決問題的能力」</blockquote>
+    <blockquote>「到了高中之後會變得獨立，可以不用很依賴其他人，也可以自己完成很多事。」</blockquote>
+  </div>
+  <div class="meaning"><b>呈現意義：</b>實驗教育的實作與探究精神，已從課堂經驗延伸到學生的升學、實習、工作與日常生活，形成可遷移的學習能力。</div>
+</section>
+
+<!-- 四 -->
+<section>
+  <h2>四、從學生回饋看見的文化認同樣貌</h2>
+  <div class="table-wrap">
+    <table class="identity">
+      <thead>
+        <tr><th>認同面向</th><th>學生表現</th><th>代表意義</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="key">🌱 我知道我是誰</td><td>認識泰雅文化、記得原住民身分</td><td>文化課程協助學生建立自我定位</td></tr>
+        <tr><td class="key">🗣 我願意說出來</td><td>面對提問時能大方、開心、自信分享</td><td>身分認同轉化為表達能力</td></tr>
+        <tr><td class="key">🤝 我能與他人對話</td><td>向同學、老師、不同族群朋友介紹文化</td><td>文化學習成為跨文化溝通資源</td></tr>
+        <tr><td class="key">🔍 我會比較與反思</td><td>在山下學校看見部落互助、共同完成事情的價值</td><td>部落生活經驗成為理解世界的視角</td></tr>
+        <tr><td class="key">📚 我仍想繼續學</td><td>有學生覺得自己文化理解還不夠，或擔心族語淡忘</td><td>顯示文化課程需持續深化與銜接</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 五 -->
+<section>
+  <h2>五、值得注意的回饋：文化認同仍有深化空間</h2>
+  <p style="margin-bottom:1rem;">少數學生表示「沒有特別影響」「還好」「不知道」，也有學生提到族語可能因離開部落而淡忘，或面對提問時因覺得自己學得不夠而手足無措。</p>
+  <div class="quotes">
+    <blockquote>「我覺得在山下還好，因為發現在山下久了自己的族語都快忘了一部分」</blockquote>
+    <blockquote>「我會有點手足無措，因為我覺得我沒學的那麼好，沒辦法跟他們解釋清楚我的文化」</blockquote>
+    <blockquote>「沒有什麼太大的影響，但有比較了解一點自己的文化」</blockquote>
+  </div>
+  <div class="insight">
+    💡 <b>教育啟示：</b>這些回饋不是否定文化課程，而是提醒後續可在族語、文化知識、口語表達、文化自信與畢業後銜接支持上持續加強，讓學生不只「曾經學過」，也能「持續使用、持續表達」。
+  </div>
+</section>
+
+<!-- 六 -->
+<section>
+  <h2>六、重點總結</h2>
+  <div class="highlight-green">
+    ✅ 學生畢業後能把「泰雅身分」帶到新的學校與生活場域中，並以分享、驕傲與反思的方式持續展現文化認同。
+  </div>
+  <ul class="summary">
+    <li><b>文化認同更正向：</b>多位學生以「驕傲、開心、自信、大方」描述自己的身分感受。</li>
+    <li><b>文化表達更主動：</b>學生能在同學、老師或朋友詢問時，分享泰雅文化與部落經驗。</li>
+    <li><b>學習能力能遷移：</b>「動手做」與「自己找答案」的課程經驗，延伸為獨立思考與解決問題能力。</li>
+    <li><b>後續仍可深化：</b>族語、文化知識與表達能力，可作為未來課程持續加強的方向。</li>
+  </ul>
+</section>
+
+</main>
+
+<div class="weave"></div>
+<footer>
+  宜蘭縣立大同國民中學　原住民族實驗教育｜畢業生現況調查與文化認同回饋
+</footer>
+
+</body>
+</html>

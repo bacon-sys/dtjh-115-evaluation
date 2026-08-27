@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>114學年度四項核心特質融入課程對應說明表｜宜蘭縣立大同國民中學</title>
+<style>
+  :root{
+    --ink:#2b2420;
+    --ink-soft:#5a4f47;
+    --paper:#faf6ef;
+    --card:#ffffff;
+    --tayal-red:#9e2b25;
+    --tayal-red-deep:#7c1f1a;
+    --ochre:#c07a2c;
+    --forest:#3f5d43;
+    --line:#e4dbcd;
+    --tag-land:#3f5d43;
+    --tag-resp:#9e2b25;
+    --tag-coop:#b3701f;
+    --tag-grat:#5b4a8a;
+    font-size:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.85;
+    font-size:1rem;
+  }
+
+  /* ── 泰雅菱紋裝飾 ── */
+  .weave{
+    height:14px;
+    background:
+      repeating-linear-gradient(135deg, var(--tayal-red) 0 10px, transparent 10px 20px),
+      repeating-linear-gradient(45deg, var(--ink) 0 10px, transparent 10px 20px);
+    opacity:.85;
+  }
+
+  header{
+    background:linear-gradient(160deg,#332a24 0%,#4a2723 55%,#5e2b23 100%);
+    color:#f5efe4;
+    padding:3.2rem 1.5rem 2.6rem;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 26px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  header .school{
+    font-size:1.05rem;
+    letter-spacing:.35em;
+    color:#d8b98a;
+    margin-bottom:.9rem;
+  }
+  header h1{
+    font-size:1.9rem;
+    font-weight:800;
+    letter-spacing:.08em;
+    line-height:1.5;
+    margin-bottom:1.2rem;
+  }
+  header .traits-line{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 1.1rem;
+    font-size:1rem;color:#ecd9b8;
+  }
+  header .traits-line span{
+    border:1px solid rgba(236,217,184,.4);
+    border-radius:999px;
+    padding:.15rem .9rem;
+    white-space:nowrap;
+  }
+
+  main{max-width:1120px;margin:0 auto;padding:2.4rem 1.2rem 4rem;}
+
+  section{margin-bottom:3rem;}
+  h2{
+    font-size:1.45rem;
+    font-weight:800;
+    color:var(--tayal-red-deep);
+    display:flex;align-items:center;gap:.7rem;
+    margin-bottom:1.1rem;
+  }
+  h2::before{
+    content:"◆";
+    color:var(--ochre);
+    font-size:1rem;
+  }
+  h3{
+    font-size:1.22rem;
+    font-weight:700;
+    color:var(--ink);
+    margin:1.8rem 0 .8rem;
+    padding-left:.8rem;
+    border-left:5px solid var(--tayal-red);
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.6rem 1.8rem;
+    box-shadow:0 2px 10px rgba(80,60,40,.06);
+  }
+  .card p{margin-bottom:1rem;text-align:justify;}
+  .card p:last-child{margin-bottom:0;}
+  .card p{text-indent:2em;}
+  em.tayal{font-style:normal;color:var(--tayal-red-deep);font-weight:700;}
+
+  .note{
+    font-size:.95rem;color:var(--ink-soft);
+    background:#f4ecdd;border-radius:10px;
+    padding:.7rem 1.1rem;margin-bottom:1rem;
+    line-height:1.7;
+  }
+  .note b{color:var(--tayal-red-deep);}
+
+  /* ── 表格 ── */
+  .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 10px rgba(80,60,40,.06);}
+  table{border-collapse:collapse;width:100%;min-width:860px;font-size:.98rem;}
+  thead th{
+    background:var(--tayal-red-deep);
+    color:#f7efe2;
+    font-weight:700;
+    padding:.75rem .8rem;
+    text-align:center;
+    white-space:nowrap;
+    letter-spacing:.04em;
+  }
+  tbody td,tbody th{
+    padding:.75rem .85rem;
+    border-top:1px solid var(--line);
+    vertical-align:top;
+  }
+  tbody tr:nth-child(even){background:#fbf7ef;}
+  td.center{text-align:center;white-space:nowrap;font-weight:700;}
+  td.aspect{white-space:nowrap;font-weight:700;color:var(--forest);}
+  td.unit{white-space:nowrap;font-weight:700;}
+  .mark-main{color:var(--tayal-red);font-size:1.15rem;}
+  .mark-sub{color:var(--ochre);font-size:1.05rem;}
+
+  /* 特質內涵表 */
+  table.def td:first-child{white-space:nowrap;font-weight:800;}
+  table.def{min-width:760px;}
+  .trait-name{display:block;font-size:1.05rem;}
+  .trait-roman{display:block;font-size:.85rem;font-weight:600;color:var(--ink-soft);}
+  .t-land .trait-name{color:var(--tag-land);}
+  .t-resp .trait-name{color:var(--tag-resp);}
+  .t-coop .trait-name{color:var(--tag-coop);}
+  .t-grat .trait-name{color:var(--tag-grat);}
+
+  .grade-badge{
+    display:inline-block;
+    background:var(--forest);
+    color:#f2ede1;
+    font-size:.85rem;
+    font-weight:700;
+    border-radius:6px;
+    padding:.1rem .6rem;
+    margin-right:.55rem;
+    vertical-align:middle;
+    letter-spacing:.05em;
+  }
+
+  footer{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:.9rem;
+    padding:1.6rem 1rem 2.4rem;
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:640px){
+    :root{font-size:17px;}
+    header h1{font-size:1.5rem;}
+    .card{padding:1.2rem 1.1rem;}
+  }
+  @media print{
+    header{background:#4a2723;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .table-wrap{overflow:visible;border:none;box-shadow:none;}
+    table{min-width:0;font-size:.85rem;}
+    body{background:#fff;}
+    .card{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="weave"></div>
+<header>
+  <div class="school">宜蘭縣立大同國民中學　原住民族實驗教育</div>
+  <h1>四項核心特質融入課程之對應說明表<br><span style="font-size:1.05rem;font-weight:500;letter-spacing:.2em;">114 學年度</span></h1>
+  <div class="traits-line">
+    <span>愛土地 mlahang rhzyal</span>
+    <span>負責 ssyan inlungan</span>
+    <span>合作 pkrraw</span>
+    <span>感恩 smyuk kinhuway</span>
+  </div>
+</header>
+<div class="weave"></div>
+
+<main>
+
+<!-- 壹 -->
+<section>
+  <h2>壹、理念說明</h2>
+  <div class="card">
+    <p><em class="tayal">gaga</em> 是泰雅生活裡最重要的精神信仰，是祖靈的話語與訓誡，是必須遵循的規範。本校經全校師生共同討論，從 gaga 中析出四項「真正泰雅人（Tayal balay）」的核心特質：【愛土地 mlahang rhzyal】、【負責 ssyan inlungan】、【合作 pkrraw】、【感恩 smyuk kinhuway】。本校實驗教育理念即聚焦於此四項特質，透過課程推動與情境營造，一方面傳承民族文化，一方面培養學生建立真正泰雅人的特質。</p>
+    <p>四項核心特質之融入採「課程即品格」原則，並以雙軌方式落實：（一）<em class="tayal">明示融入</em>—於課程設計、課堂常規與公開授課觀察表（第 11 項「是否將 Tayal balay 的特質融入課程中（明示或暗示）」）中明確檢核；（二）<em class="tayal">暗示融入</em>—透過歲時農耕、祭儀分工、耆老身教與共作情境，讓特質於文化實踐中自然內化。每週教學研究會逐週檢視各單元之特質融入與學生表現，形成「計畫—實施—檢討—修正」之品質循環。</p>
+  </div>
+</section>
+
+<!-- 貳 -->
+<section>
+  <h2>貳、四項核心特質內涵界定</h2>
+  <div class="table-wrap">
+    <table class="def">
+      <thead>
+        <tr>
+          <th>核心特質</th>
+          <th>gaga 文化內涵</th>
+          <th>學生具體行為表現指標</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="t-land">
+          <td><span class="trait-name">愛土地</span><span class="trait-roman">mlahang rhzyal</span></td>
+          <td>與土地共生、謙卑敬山的生態倫理；依歲時與自然共處，理解資源永續利用的祖先智慧。</td>
+          <td>主動維護環境與耕地；理解輪耕、狩獵倫理與生物承載量等永續概念；尊重並珍惜自然資源。</td>
+        </tr>
+        <tr class="t-resp">
+          <td><span class="trait-name">負責</span><span class="trait-roman">ssyan inlungan</span></td>
+          <td>gaga 規範中對自身行為與群體的承擔；言出必行、把分內之事做好。</td>
+          <td>完成分內工作與作品；對品質自我要求（未達標準拆掉重編）；主動利用課餘補足進度；承擔小組共同責任。</td>
+        </tr>
+        <tr class="t-coop">
+          <td><span class="trait-name">合作</span><span class="trait-roman">pkrraw</span></td>
+          <td>共食共作、換工（sbayux）互助的部落生活方式；祭儀與農事中的集體分工。</td>
+          <td>依分工完成團體任務；主動協助同儕（小老師制）；跨年級混齡互助；於祭儀準備中清楚承擔自己的角色。</td>
+        </tr>
+        <tr class="t-grat">
+          <td><span class="trait-name">感恩</span><span class="trait-roman">smyuk kinhuway</span></td>
+          <td>感謝祖靈、敬老惜福的祭儀精神；收穫來自祖靈祝福，應與人共享並回饋。</td>
+          <td>敬重耆老並珍惜其身教與技藝傳授；於祭儀中以行動感謝祖靈；珍惜土地與材料的給予；主動回饋群體。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 參 -->
+<section>
+  <h2>參、114 學年度各年級課程單元與四項核心特質對應總表</h2>
+  <div class="note">
+    <b>◎＝主要涵養特質</b>　<b>○＝輔助涵養特質</b>。「植物認識與應用」、族語文學及傳統樂舞以融入方式分布於各年級對應單元中，其中植物認識與應用單元皆以「愛土地」為主要涵養特質。
+  </div>
+
+  <h3><span class="grade-badge">七年級</span>燒墾生活</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>學習面向</th><th>課程單元</th><th>愛土地</th><th>負責</th><th>合作</th><th>感恩</th><th style="min-width:320px;">融入方式與實踐情形</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="aspect">自然與環境<br>(人與自然)</td>
+          <td class="unit">燒墾管理</td>
+          <td class="center"><span class="mark-main">◎</span></td><td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-sub">○</span></td><td class="center"></td>
+          <td>學習開墾、輪耕與砌石(haga)，理解「保留小石頭以促進水分滲透」之永續用地智慧；全校定期除草，親身實踐與土地共生。</td>
+        </tr>
+        <tr>
+          <td class="aspect"></td>
+          <td class="unit">燒墾管理<br>(三石灶與工寮)</td>
+          <td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td><td class="center"></td>
+          <td>就地取材搭建工寮與三石灶，透過全員互助合作完成，學生回饋「透過大家辛苦的互助合作而完成了工寮，感受到感動與成就感」。</td>
+        </tr>
+        <tr>
+          <td class="aspect">組織與結構<br>(人與社會)</td>
+          <td class="unit">小米祭典儀式</td>
+          <td class="center"></td><td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td>
+          <td>Cmyus 祖靈感恩祭以親手製作之祭品獻祭，回顧一年並感謝祖靈；祭儀分工由學長姊帶領，「每個人都清楚知道自己該做什麼事」。</td>
+        </tr>
+        <tr>
+          <td class="aspect"></td>
+          <td class="unit">小米祭饌製作</td>
+          <td class="center"></td><td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td><td class="center"><span class="mark-sub">○</span></td>
+          <td>小米酒、小米醃肉共作，學生主動分工；耆老(yaki)全程族語教授，學生學習敬老與惜福。</td>
+        </tr>
+        <tr>
+          <td class="aspect">記憶與技藝<br>(人與他人)</td>
+          <td class="unit">竹製生活器具(bluku)</td>
+          <td class="center"></td><td class="center"><span class="mark-main">◎</span></td><td class="center"><span class="mark-sub">○</span></td><td class="center"></td>
+          <td>作品進度與品質責任制，「單元結束沒看到作品就不會有成績」；同儕小老師「細心觀察同學編錯的部分，再作修正」。</td>
+        </tr>
+        <tr>
+          <td class="aspect"></td>
+          <td class="unit">木製生活器具(qongu)</td>
+          <td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td><td class="center"></td><td class="center"></td>
+          <td>杵臼採傳統木炭燒鑿工法，培養耐心與內在涵養；珍惜木料、就地取材，體會土地的給予。</td>
+        </tr>
+        <tr>
+          <td class="aspect"></td>
+          <td class="unit">藤製生活器具(takil)</td>
+          <td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td><td class="center"></td><td class="center"></td>
+          <td>探究黃藤生長與採收時機，理解永續採集倫理；背籃編作歷程要求學生為自己的作品負責到底。</td>
+        </tr>
+        <tr>
+          <td class="aspect">省思與回顧<br>(人與自己)</td>
+          <td class="unit">專題基礎實務</td>
+          <td class="center"></td><td class="center"><span class="mark-main">◎</span></td><td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-sub">○</span></td>
+          <td>期末成果報告與同儕互評，為一學期文化學習成果負責；回顧單元引導感謝土地、耆老與同儕。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="grade-badge">八年級</span>gaga 家庭與編織</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>學習面向</th><th>課程單元</th><th>愛土地</th><th>負責</th><th>合作</th><th>感恩</th><th style="min-width:320px;">融入方式與實踐情形</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="aspect">自然與環境<br>(人與自然)</td>
+          <td class="unit">苧麻製線與染線</td>
+          <td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td><td class="center"></td>
+          <td>跨年級混齡刮苧麻重現部落換工(sbayux)精神，「學弟妹看到學長姊幫忙，也都變得很積極」；自製刮麻器學習珍惜自己的工具；草木灰煮線、薯榔染線皆取自土地。</td>
+        </tr>
+        <tr>
+          <td class="aspect">記憶與技藝<br>(人與他人)</td>
+          <td class="unit">傳統地機編織</td>
+          <td class="center"></td><td class="center"><span class="mark-main">◎</span></td><td class="center"><span class="mark-sub">○</span></td><td class="center"></td>
+          <td>織作品質自我要求，「若是沒有達到標準，就會拆掉再重編，也會利用課餘的時間將進度完成」；進度快者主動協助進度慢者，合作成為課堂文化。</td>
+        </tr>
+        <tr>
+          <td class="aspect"></td>
+          <td class="unit">弓織技藝應用</td>
+          <td class="center"></td><td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td><td class="center"></td>
+          <td>進階弓織採同儕師徒制，互相檢視織紋、共同解決問題。</td>
+        </tr>
+        <tr>
+          <td class="aspect"></td>
+          <td class="unit">泰雅服飾與工藝</td>
+          <td class="center"></td><td class="center"><span class="mark-main">◎</span></td><td class="center"></td><td class="center"><span class="mark-sub">○</span></td>
+          <td>耳飾與服飾製作認識泰雅美學，引導珍視文化資產、完成個人作品之責任。</td>
+        </tr>
+        <tr>
+          <td class="aspect">組織與結構<br>(人與社會)</td>
+          <td class="unit">家與gaga團體</td>
+          <td class="center"></td><td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td>
+          <td>族譜建置「了解家族曾經發生的事情」，培養對根源的情感與感謝；gaga 團體單元理解群體中的責任分工。</td>
+        </tr>
+        <tr>
+          <td class="aspect"></td>
+          <td class="unit">傳統信仰與生命禮俗</td>
+          <td class="center"></td><td class="center"><span class="mark-sub">○</span></td><td class="center"></td><td class="center"><span class="mark-main">◎</span></td>
+          <td>gaga 的正面價值可以融入學校的四大特質；透過生命禮俗理解對祖靈與長者的敬重。</td>
+        </tr>
+        <tr>
+          <td class="aspect">省思與回顧<br>(人與自己)</td>
+          <td class="unit">專題基礎實務</td>
+          <td class="center"></td><td class="center"><span class="mark-main">◎</span></td><td class="center"><span class="mark-sub">○</span></td><td class="center"></td>
+          <td>數位工具應用與口語發表，為學習歷程之呈現負責；小組協作完成簡報。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="grade-badge">九年級</span>山林智慧</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>學習面向</th><th>課程單元</th><th>愛土地</th><th>負責</th><th>合作</th><th>感恩</th><th style="min-width:320px;">融入方式與實踐情形</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="aspect">自然與環境<br>(人與自然)</td>
+          <td class="unit">傳統建築與生活</td>
+          <td class="center"><span class="mark-sub">○</span></td><td class="center"></td><td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td>
+          <td>耆老到校共作穀倉，學生觀察訪談傳統工法；耆老「完工後善後收拾得非常乾淨」成為身教，涵養敬老與惜福。</td>
+        </tr>
+        <tr>
+          <td class="aspect"></td>
+          <td class="unit">漁獵生態體驗</td>
+          <td class="center"><span class="mark-main">◎</span></td><td class="center"><span class="mark-sub">○</span></td><td class="center"></td><td class="center"><span class="mark-sub">○</span></td>
+          <td>狩獵倫理完整論述：「適當的狩獵可以維持生態平衡（生物承載量）」「隨意狩獵已觸犯了 gaga 禁忌」；為自己的陷阱負責；「對獵物懷著感恩的心」，狩獵成功是祖靈的祝福，應與他人共享。</td>
+        </tr>
+        <tr>
+          <td class="aspect">組織與結構<br>(人與社會)</td>
+          <td class="unit">族群遷徙與歷史</td>
+          <td class="center"><span class="mark-sub">○</span></td><td class="center"></td><td class="center"></td><td class="center"><span class="mark-main">◎</span></td>
+          <td>Pinsbkan 尋根溯源連結族群根源與土地；有學生自發攜自家醃肉至發源地表達感謝祖靈，顯示文化學習已內化為自我認同實踐。</td>
+        </tr>
+        <tr>
+          <td class="aspect">記憶與技藝<br>(人與他人)</td>
+          <td class="unit">藤製生活器具<br>(qbubu/gonyu)</td>
+          <td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td><td class="center"></td><td class="center"><span class="mark-sub">○</span></td>
+          <td>耆老親授藤帽收尾技法，「耆老也很開心有將這個技術教給學生」，於世代傳承中學習感謝；作品完成度納入評量。</td>
+        </tr>
+        <tr>
+          <td class="aspect"></td>
+          <td class="unit">竹製生活器具(lubuw)</td>
+          <td class="center"></td><td class="center"><span class="mark-main">◎</span></td><td class="center"><span class="mark-sub">○</span></td><td class="center"></td>
+          <td>口簧琴製作與吹奏，個人作品責任制，同儕互教指法。</td>
+        </tr>
+        <tr>
+          <td class="aspect"></td>
+          <td class="unit">竹製生活器具(sguyu)</td>
+          <td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td><td class="center"></td><td class="center"></td>
+          <td>魚筌製作結合寒溪移地漁撈課程，理解「泰雅有自己的一套方法能了解整個漁撈的生態系統」。</td>
+        </tr>
+        <tr>
+          <td class="aspect"></td>
+          <td class="unit">木製生活器具(bneloq)</td>
+          <td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td><td class="center"></td><td class="center"></td>
+          <td>弓箭製作結合狩獵倫理教育，「狩獵本身不是娛樂活動」；自行整理上山裝備，為裝備與安全負責。</td>
+        </tr>
+        <tr>
+          <td class="aspect">省思與回顧<br>(人與自己)</td>
+          <td class="unit">專題研究實作</td>
+          <td class="center"></td><td class="center"><span class="mark-sub">○</span></td><td class="center"><span class="mark-main">◎</span></td><td class="center"></td>
+          <td>專題以小組合作完成選題、訪談與發表；成果發表時「留下的組員承擔其餘學生的報告內容」，於真實情境中學習承擔與協作。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<div class="weave"></div>
+<footer>
+  宜蘭縣立大同國民中學　原住民族實驗教育｜114 學年度四項核心特質融入課程對應說明表
+</footer>
+
+</body>
+</html>
